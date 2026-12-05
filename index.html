@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizCert Directory | Certified Business Courses for Students</title>
+    <meta name="description" content="Curated directory of 30+ verified, certificate-granting business courses for university students across Consulting, Finance, Strategy, Marketing, Operations, and Data.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: '#4B1EE8',
+                        electric: '#7C2AE8',
+                        magenta: '#C13584',
+                        aqua: '#1CE5E5',
+                        ink: '#1E1B2E',
+                        slatecopy: '#64607D',
+                        canvas: '#F7F8FC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #F7F8FC;
+            color: #1E1B2E;
+            overflow-x: hidden;
+        }
+
+        /* Hide scrollbars on horizontal filter pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Hero Gradient + Diagonal Light Beams (Fluido Style) */
+        .hero-fluido {
+            background: linear-gradient(125deg, #4318E8 0%, #7C2AE8 52%, #C13584 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-beam-1 {
+            position: absolute;
+            top: -15%;
+            left: 34%;
+            width: 30%;
+            height: 145%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.01) 100%);
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+        .hero-beam-2 {
+            position: absolute;
+            top: -20%;
+            right: -6%;
+            width: 24%;
+            height: 150%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.0) 100%);
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        /* Soft-Architectural Course Box (Option B) */
+        .course-card-wrap {
+            position: relative;
+            padding-left: 7px;
+            padding-bottom: 7px;
+            height: 100%;
+        }
+        .course-card-hatch {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: calc(100% - 7px);
+            height: calc(100% - 7px);
+            border-radius: 16px;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                var(--accent-color),
+                var(--accent-color) 2px,
+                transparent 2px,
+                transparent 6px
+            );
+            opacity: 0.72;
+            transition: transform 0.22s ease, opacity 0.22s ease;
+            pointer-events: none;
+        }
+        .course-card-box {
+            position: relative;
+            height: 100%;
+            background: #FFFFFF;
+            border: 1.5px solid var(--accent-color);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .course-card-wrap:hover .course-card-box {
+            transform: translate(2px, -2px);
+            box-shadow: 0 14px 30px -10px rgba(75, 30, 232, 0.14);
+        }
+        .course-card-wrap:hover .course-card-hatch {
+            transform: translate(-1.5px, 1.5px);
+            opacity: 0.95;
+        }
+
+        /* Squircle Category Icon */
+        .squircle-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Interactive Smartphone Frame */
+        .phone-shell {
+            background: #FFFFFF;
+            border-radius: 36px;
+            box-shadow: 0 28px 65px -12px rgba(24, 12, 72, 0.34), 0 0 0 8px rgba(255, 255, 255, 0.12);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-aqua/30 selection:text-ink">
+
+    <!-- ===================================================================== -->
+    <!-- FLUIDO HERO SECTION WITH INTERACTIVE SMARTPHONE TRACK EXPLORER        -->
+    <!-- ===================================================================== -->
+    <header class="hero-fluido text-white pt-6 pb-20 sm:pb-28 relative">
+        <div class="hero-beam-1"></div>
+        <div class="hero-beam-2"></div>
+
+        <!-- Top Navigation -->
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative z-20">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-xs border border-white/25 flex items-center justify-center font-display font-extrabold text-lg text-aqua">B</span>
+                <span class="font-display font-extrabold text-xl tracking-tight">BizCert<span class="text-aqua">.</span></span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-xs font-display font-bold text-white/85">
+                <a href="#directory" class="hover:text-white transition-colors">All Courses</a>
+                <button id="navFreeBtn" type="button" class="hover:text-aqua transition-colors cursor-pointer">Free Certificates</button>
+                <button id="navConsultingBtn" type="button" class="hover:text-aqua transition-colors cursor-pointer">Consulting Prep</button>
+            </div>
+
+            <button id="openAddModalBtn" type="button" class="px-5 py-2.5 rounded-full bg-white text-royal hover:bg-aqua hover:text-ink font-display font-extrabold text-xs shadow-lg transition-all cursor-pointer">
+                + Add Course
+            </button>
+        </nav>
+
+        <!-- Hero Content + Interactive Phone Carousel -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-14 relative z-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 border border-white/20 text-xs font-display font-bold text-aqua mb-5">
+                        <span class="w-2 h-2 rounded-full bg-aqua animate-pulse"></span>
+                        <span id="heroCourseCountBadge">30 Verified Business Credentials</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.1] tracking-tight">
+                        Verified Business Certificates For Ambitious Students.
+                    </h1>
+
+                    <p class="mt-5 text-sm sm:text-base text-white/85 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Compare curated programs from McKinsey, Yale, BCG, Wharton, and Google. Filter by tuition cost, focus track, and maximum study hours to build a standout CV.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#directory" class="px-7 py-3.5 rounded-full bg-aqua hover:bg-white text-ink font-display font-extrabold text-xs sm:text-sm shadow-xl transition-all">
+                            Browse All 30 Courses
+                        </a>
+                        <button id="heroQuickFreeBtn" type="button" class="px-7 py-3.5 rounded-full bg-white/12 hover:bg-white/20 border border-white/30 text-white font-display font-bold text-xs sm:text-sm backdrop-blur-xs transition-all cursor-pointer">
+                            Show Free Only
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Smartphone Track Explorer -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <!-- Prev Slide Arrow -->
+                        <button id="phonePrevBtn" type="button" aria-label="Previous career track" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white hover:text-royal border border-white/25 text-white flex items-center justify-center transition-all cursor-pointer shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+
+                        <!-- Smartphone Shell -->
+                        <div class="phone-shell w-[285px] sm:w-[310px] p-4 text-ink">
+                            <!-- Speaker Notch -->
+                            <div class="flex items-center justify-center gap-2 mb-3">
+                                <span class="w-2 h-2 rounded-full bg-slate-200"></span>
+                                <span class="w-12 h-1.5 rounded-full bg-slate-200"></span>
+                            </div>
+
+                            <!-- Track Header -->
+                            <div class="bg-canvas rounded-2xl p-3.5 border border-slate-100 mb-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span id="phoneTrackIndex" class="text-[10px] font-display font-extrabold tracking-wider text-royal">01 / CONSULTING TRACK</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-royal/10 text-royal text-[10px] font-display font-bold">CV Verified</span>
+                                </div>
+                                <h2 id="phoneTrackTitle" class="font-display font-extrabold text-base text-ink mt-1">Consulting &amp; MBB Prep</h2>
+                            </div>
+
+                            <!-- Interactive Course Rows inside Phone -->
+                            <div id="phoneCourseList" class="space-y-2.5">
+                                <!-- Populated by JS -->
+                            </div>
+
+                            <!-- Apply Track Filter CTA -->
+                            <button id="phoneApplyTrackBtn" type="button" class="mt-3.5 w-full py-2.5 px-3 rounded-xl bg-royal hover:bg-electric text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                                <span id="phoneApplyLabel">Filter All Consulting Courses</span>
+                                <span>&darr;</span>
+                            </button>
+
+                            <!-- Home Reset Button -->
+                            <div class="mt-3 flex justify-center">
+                                <button id="phoneHomeResetBtn" type="button" title="Reset all filters" aria-label="Reset all filters" class="w-8 h-8 rounded-full border-2 border-slate-200 hover:border-royal flex items-center justify-center transition-colors cursor-pointer">
+                                    <span class="w-2.5 h-2.5 rounded-xs border border-slate-300"></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Next Slide Arrow -->
+                        <button id="phoneNextBtn" type="button" aria-label="Next career track" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white hover:text-royal border border-white/25 text-white flex items-center justify-center transition-all cursor-pointer shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+
+                    <!-- Pagination Dots -->
+                    <div class="mt-4 flex items-center gap-2">
+                        <button type="button" data-slide="0" aria-label="Slide 1" class="phone-dot w-2.5 h-2.5 rounded-full bg-aqua scale-125 transition-all cursor-pointer"></button>
+                        <button type="button" data-slide="1" aria-label="Slide 2" class="phone-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all cursor-pointer"></button>
+                        <button type="button" data-slide="2" aria-label="Slide 3" class="phone-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all cursor-pointer"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Curved Wave Transition into Canvas -->
+        <div class="absolute bottom-0 left-0 right-0 pointer-events-none leading-none">
+            <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-16 preserve-3d" preserveAspectRatio="none">
+                <path d="M0 32C320 96 960 0 1440 58V90H0V32Z" fill="#F7F8FC"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN DIRECTORY & CLEAN STRUCTURED FILTER BAR                          -->
+    <!-- ===================================================================== -->
+    <main id="directory" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-6 relative z-30 pb-20">
+        <!-- Clean 12-Column Filter Bar -->
+        <section aria-label="Course Filters" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <!-- Search Input (4 cols) -->
+                <div class="md:col-span-4 relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input id="searchInput" type="text" placeholder="Search course, provider, or skill..." class="w-full pl-9 pr-8 py-2 rounded-xl bg-canvas border border-slate-200/80 text-xs sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:border-royal focus:bg-white transition-colors">
+                    <button id="clearSearchBtn" type="button" aria-label="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200/80 hover:bg-slate-300 text-ink text-xs flex items-center justify-center cursor-pointer">&times;</button>
+                </div>
+
+                <!-- Track Popover Dropdown (3 cols) -->
+                <div class="md:col-span-3 relative">
+                    <button id="focusDropdownBtn" type="button" class="w-full px-3.5 py-2 rounded-xl bg-canvas hover:bg-slate-100/80 border border-slate-200/80 text-xs font-display font-bold text-ink flex items-center justify-between gap-2 transition-colors cursor-pointer">
+                        <span class="flex items-center gap-2 truncate">
+                            <span id="focusDotIndicator" class="w-2 h-2 rounded-full shrink-0" style="background-color: #4B1EE8;"></span>
+                            <span id="focusDropdownLabel" class="truncate">Track: All</span>
+                        </span>
+                        <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+
+                    <div id="focusDropdownMenu" class="hidden absolute left-0 right-0 mt-1.5 bg-white rounded-xl border border-slate-200 shadow-xl py-1.5 z-40">
+                        <button type="button" data-focus="all" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-bold text-royal bg-royal/5 flex items-center gap-2.5 cursor-pointer">
+                            <span class="w-2 h-2 rounded-full bg-royal"></span>
+                            <span>All Focus Tracks</span>
+                        </button>
+                        <button type="button" data-focus="Consulting" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
+                            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                            <span>Consulting</span>
+                        </button>
+                        <button type="button" data-focus="Finance" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
+                            <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+                            <span>Finance</span>
+                        </button>
+                        <button type="button" data-focus="Strategy" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
+                            <span class="w-2 h-2 rounded-full bg-pink-600"></span>
+                            <span>Strategy</span>
+                        </button>
+                        <button type="button" data-focus="Marketing" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
+                            <span class="w-2 h-2 rounded-full bg-purple-600"></span>
+                            <span>Marketing</span>
+                        </button>
+                        <button type="button" data-focus="Operations" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span>Operations</span>
+                        </button>
+                        <button type="button" data-focus="Data & Tech" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
+                            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                            <span>Data &amp; Tech</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Duration Popover Dropdown (2 cols) -->
+                <div class="md:col-span-2 relative">
+                    <button id="durDropdownBtn" type="button" class="w-full px-3.5 py-2 rounded-xl bg-canvas hover:bg-slate-100/80 border border-slate-200/80 text-xs font-display font-bold text-ink flex items-center justify-between gap-1.5 transition-colors cursor-pointer">
+                        <span id="durDropdownLabel" class="truncate">Time: Any</span>
+                        <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+
+                    <div id="durDropdownMenu" class="hidden absolute left-0 right-0 mt-1.5 bg-white rounded-xl border border-slate-200 shadow-xl py-1.5 z-40">
+                        <button type="button" data-duration="all" class="dur-opt w-full px-3.5 py-2 text-left text-xs font-display font-bold text-royal bg-royal/5 cursor-pointer">Any Duration</button>
+                        <button type="button" data-duration="10" class="dur-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 cursor-pointer">Max 10 Hours</button>
+                        <button type="button" data-duration="20" class="dur-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 cursor-pointer">Max 20 Hours</button>
+                        <button type="button" data-duration="40" class="dur-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 cursor-pointer">Max 40 Hours</button>
+                        <button type="button" data-duration="60" class="dur-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 cursor-pointer">Max 60 Hours</button>
+                    </div>
+                </div>
+
+                <!-- Tuition Segmented Switch (3 cols) -->
+                <div class="md:col-span-3 flex items-center p-1 rounded-xl bg-canvas border border-slate-200/80">
+                    <button type="button" data-cost="all" class="cost-btn flex-1 py-1.5 text-xs font-display font-bold rounded-lg bg-white text-ink shadow-2xs transition-all cursor-pointer">All</button>
+                    <button type="button" data-cost="free" class="cost-btn flex-1 py-1.5 text-xs font-display font-semibold rounded-lg text-slatecopy hover:text-ink transition-all cursor-pointer">Free</button>
+                    <button type="button" data-cost="paid" class="cost-btn flex-1 py-1.5 text-xs font-display font-semibold rounded-lg text-slatecopy hover:text-ink transition-all cursor-pointer">Paid</button>
+                </div>
+            </div>
+
+            <!-- Subtle Status & View Switcher Row -->
+            <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <p id="resultsCount" class="text-xs text-slatecopy">Showing <strong class="font-display font-bold text-ink">30</strong> of 30 certified courses</p>
+                    <button id="resetFiltersBtn" type="button" class="hidden text-xs font-display font-bold text-royal hover:underline cursor-pointer">Reset filters</button>
+                </div>
+
+                <div class="inline-flex items-center p-0.5 rounded-lg bg-canvas border border-slate-200/80">
+                    <button id="viewCardsBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-bold bg-white text-ink shadow-2xs transition-all cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                        <span>Cards</span>
+                    </button>
+                    <button id="viewListBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-semibold text-slatecopy hover:text-ink transition-all cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                        <span>List</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cards Grid View -->
+        <section id="coursesGrid" aria-label="Course Cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+        </section>
+
+        <!-- Compact List View -->
+        <section id="coursesTableWrap" aria-label="Course List" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-100 bg-canvas/70 text-[11px] font-display font-extrabold uppercase tracking-wider text-slatecopy">
+                            <th class="py-3.5 px-5">Program &amp; Provider</th>
+                            <th class="py-3.5 px-4">Focus</th>
+                            <th class="py-3.5 px-4">Duration</th>
+                            <th class="py-3.5 px-4">Tuition</th>
+                            <th class="py-3.5 px-5 text-right">Link</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coursesTableBody" class="divide-y divide-slate-100">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200/80 p-12 text-center">
+            <h3 class="font-display font-extrabold text-lg text-ink">No matching certificates found</h3>
+            <p class="text-xs sm:text-sm text-slatecopy mt-1.5 max-w-md mx-auto">Try widening your maximum study hours or clearing your active track and tuition filters.</p>
+            <button id="emptyResetBtn" type="button" class="mt-5 px-5 py-2.5 rounded-full bg-royal hover:bg-electric text-white font-display font-bold text-xs transition-colors cursor-pointer">
+                Reset All Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-white border-t border-slate-200/80 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slatecopy">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-sm text-ink">BizCert<span class="text-royal">.</span></span>
+                <span>| Curated Certified Business Programs for University Students</span>
+            </div>
+            <div>All listed programs award verified completion certificates or digital badges.</div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- ADD COURSE MODAL                                                      -->
+    <!-- ===================================================================== -->
+    <div id="addCourseModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-royal">Directory Contribution</span>
+                    <h3 class="font-display font-extrabold text-xl text-ink">Add Certified Course</h3>
+                </div>
+                <button id="closeAddModalBtn" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-ink font-bold cursor-pointer">&times;</button>
+            </div>
+
+            <form id="addCourseForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-display font-bold text-ink mb-1">Course Title *</label>
+                    <input id="newTitle" type="text" required placeholder="e.g. McKinsey Forward Program" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-display font-bold text-ink mb-1">Provider / University *</label>
+                        <input id="newProvider" type="text" required placeholder="e.g. McKinsey & Company" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-display font-bold text-ink mb-1">Focus Area *</label>
+                        <select id="newFocus" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
+                            <option value="Consulting">Consulting</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Strategy">Strategy</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Data & Tech">Data &amp; Tech</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-display font-bold text-ink mb-1">Hours *</label>
+                        <input id="newHours" type="number" min="1" max="300" required value="15" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-display font-bold text-ink mb-1">Weeks *</label>
+                        <input id="newWeeks" type="number" min="1" max="52" required value="3" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-display font-bold text-ink mb-1">Tuition *</label>
+                        <select id="newCost" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
+                            <option value="free">Free</option>
+                            <option value="paid">Paid / Aid</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-display font-bold text-ink mb-1">Course URL *</label>
+                    <input id="newUrl" type="url" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-display font-bold text-ink mb-1">Short Description *</label>
+                    <textarea id="newDesc" rows="2" required placeholder="Key skills and certificate details for students..." class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" id="cancelAddModalBtn" class="px-4 py-2.5 rounded-full text-xs font-display font-bold text-slatecopy hover:text-ink cursor-pointer">Cancel</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-full bg-royal hover:bg-electric text-white text-xs font-display font-bold shadow-md cursor-pointer">Add to Directory</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION LOGIC (30 CURATED COURSES + PHONE CAROUSEL + FILTERS)     -->
+    <!-- ===================================================================== -->
+    <script>
+        (function () {
+            // 1. Category Design System (Harmonized with Fluido + Soft-Architectural Option B)
+            const categoryMeta = {
+                "Consulting": {
+                    accent: "#F97316",
+                    softBg: "#FFF7ED",
+                    iconBg: "linear-gradient(135deg, #FF9A76 0%, #F97316 100%)",
+                    svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`
+                },
+                "Finance": {
+                    accent: "#06B6D4",
+                    softBg: "#ECFEFF",
+                    iconBg: "linear-gradient(135deg, #4FD1F9 0%, #06B6D4 100%)",
+                    svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`
+                },
+                "Strategy": {
+                    accent: "#C13584",
+                    softBg: "#FDF2F8",
+                    iconBg: "linear-gradient(135deg, #F472B6 0%, #C13584 100%)",
+                    svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`
+                },
+                "Marketing": {
+                    accent: "#7C2AE8",
+                    softBg: "#F5F3FF",
+                    iconBg: "linear-gradient(135deg, #A855F7 0%, #7C2AE8 100%)",
+                    svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`
+                },
+                "Operations": {
+                    accent: "#10B981",
+                    softBg: "#ECFDF5",
+                    iconBg: "linear-gradient(135deg, #34D399 0%, #10B981 100%)",
+                    svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`
+                },
+                "Data & Tech": {
+                    accent: "#4B1EE8",
+                    softBg: "#EEF2FF",
+                    iconBg: "linear-gradient(135deg, #818CF8 0%, #4B1EE8 100%)",
+                    svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`
+                }
+            };
+
+            // 2. 30 Verified, Certificate-Granting Business Courses
+            const initialCourses = [
+                { id: 1, title: "McKinsey Forward Program", provider: "McKinsey & Company", focus: "Consulting", hours: 40, weeks: 10, isFree: true, costLabel: "Free", cert: "McKinsey Digital Badge", url: "https://www.mckinsey.com/forward/overview", desc: "Structured problem-solving, structured communication, adaptability, and digital leadership toolkit designed for emerging talent." },
+                { id: 2, title: "Management Consulting Specialization", provider: "Emory University / Coursera", focus: "Consulting", hours: 40, weeks: 5, isFree: false, costLabel: "Paid / Aid", cert: "Verified Certificate", url: "https://www.coursera.org/specializations/management-consulting", desc: "Comprehensive training in consulting frameworks, client scoping, issue trees, and executive storytelling taught by former MBB consultants." },
+                { id: 3, title: "BCG Strategy Consulting Job Simulation", provider: "Boston Consulting Group / Forage", focus: "Consulting", hours: 6, weeks: 1, isFree: true, costLabel: "Free", cert: "BCG Completion Cert", url: "https://www.theforage.com/", desc: "Conduct market research, analyze client profitability drivers, and synthesize strategic recommendations in a realistic BCG case." },
+                { id: 4, title: "Bain & Company Strategy Simulation", provider: "Bain & Company / Forage", focus: "Consulting", hours: 5, weeks: 1, isFree: true, costLabel: "Free", cert: "Bain Completion Cert", url: "https://www.theforage.com/", desc: "Build growth models, evaluate market entry options, and prepare slide-ready insights modeled on Bain associate workflows." },
+                { id: 5, title: "Deloitte Strategy & Analytics Simulation", provider: "Deloitte / Forage", focus: "Consulting", hours: 6, weeks: 1, isFree: true, costLabel: "Free", cert: "Deloitte Certificate", url: "https://www.theforage.com/", desc: "Solve cross-functional business transformation challenges combining commercial strategy with quantitative data modeling." },
+                { id: 6, title: "Financial Markets (with Honors)", provider: "Yale University / Coursera", focus: "Finance", hours: 33, weeks: 7, isFree: false, costLabel: "Paid / Aid", cert: "Yale / Coursera Cert", url: "https://www.coursera.org/learn/financial-markets-global", desc: "Prof. Robert Shiller's acclaimed course covering behavioral finance, risk management, banking, insurance, and capital markets." },
+                { id: 7, title: "Corporate Finance Essentials", provider: "IESE Business School / Coursera", focus: "Finance", hours: 14, weeks: 4, isFree: false, costLabel: "Paid / Aid", cert: "IESE Certificate", url: "https://www.coursera.org/learn/corporate-finance-essentials", desc: "Master capital budgeting, NPV, IRR, WACC, and corporate valuation concepts essential for finance and consulting interviews." },
+                { id: 8, title: "Financial Modeling & Valuation (FMVA) Prep", provider: "Corporate Finance Institute", focus: "Finance", hours: 12, weeks: 2, isFree: true, costLabel: "Free", cert: "CFI Digital Certificate", url: "https://corporatefinanceinstitute.com/", desc: "Hands-on Excel three-statement financial modeling, DCF valuation, and accounting fundamentals for aspiring analysts." },
+                { id: 9, title: "J.P. Morgan Investment Banking Simulation", provider: "J.P. Morgan / Forage", focus: "Finance", hours: 7, weeks: 1, isFree: true, costLabel: "Free", cert: "JPMorgan Certificate", url: "https://www.theforage.com/", desc: "Identify M&A targets, run comparable company multiples, and build a DCF valuation summary for an executive pitch." },
+                { id: 10, title: "Goldman Sachs Operations & FinTech Prep", provider: "Goldman Sachs / Forage", focus: "Finance", hours: 5, weeks: 1, isFree: true, costLabel: "Free", cert: "Goldman Sachs Cert", url: "https://www.theforage.com/", desc: "Explore institutional trade lifecycle management, risk controls, and modern financial market infrastructure." },
+                { id: 11, title: "Business & Financial Modeling Specialization", provider: "Wharton Online / Coursera", focus: "Finance", hours: 45, weeks: 6, isFree: false, costLabel: "Paid / Aid", cert: "Wharton Certificate", url: "https://www.coursera.org/specializations/wharton-business-financial-modeling", desc: "Quantitative modeling, spreadsheet forecasting, risk simulation, and decision-making under uncertainty from Wharton faculty." },
+                { id: 12, title: "Bloomberg Market Concepts (BMC)", provider: "Bloomberg for Education", focus: "Finance", hours: 10, weeks: 2, isFree: false, costLabel: "Free via Uni / Paid", cert: "Bloomberg Certificate", url: "https://portal.bloombergforeducation.com/", desc: "Self-paced e-learning covering Economic Indicators, Currencies, Fixed Income, and Equities using real terminal data." },
+                { id: 13, title: "Business Strategy Specialization", provider: "UVA Darden / Coursera", focus: "Strategy", hours: 36, weeks: 5, isFree: false, costLabel: "Paid / Aid", cert: "UVA Darden Cert", url: "https://www.coursera.org/specializations/business-strategy", desc: "Competitive positioning, industry structure analysis, blue ocean strategy, and sustainable advantage frameworks." },
+                { id: 14, title: "Competitive Strategy", provider: "LMU Munich / Coursera", focus: "Strategy", hours: 18, weeks: 6, isFree: false, costLabel: "Paid / Aid", cert: "LMU Munich Cert", url: "https://www.coursera.org/learn/competitive-strategy", desc: "Game-theoretic tools for pricing wars, market entry deterrence, product differentiation, and strategic alliances." },
+                { id: 15, title: "Strategy Execution & Leadership", provider: "Harvard Business School Online", focus: "Strategy", hours: 35, weeks: 7, isFree: false, costLabel: "Paid ($1,850)", cert: "HBS Online Credential", url: "https://online.hbs.edu/", desc: "Case-method executive program on aligning organizational design, KPIs, and resource allocation with corporate strategy." },
+                { id: 16, title: "Entrepreneurship in Emerging Economies", provider: "HarvardX / edX", focus: "Strategy", hours: 24, weeks: 6, isFree: false, costLabel: "Paid / Audit Free", cert: "HarvardX Certificate", url: "https://www.edx.org/", desc: "Taught by Prof. Tarun Khanna, examining how entrepreneurs solve complex institutional voids in fast-growing markets." },
+                { id: 17, title: "Successful Negotiation: Essential Strategies", provider: "University of Michigan / Coursera", focus: "Strategy", hours: 16, weeks: 4, isFree: false, costLabel: "Paid / Aid", cert: "U-Michigan Cert", url: "https://www.coursera.org/learn/negotiation-skills", desc: "Plan BATNA, create value in multi-party deals, and close commercial agreements with confidence." },
+                { id: 18, title: "Fundamentals of Digital Marketing", provider: "Google Digital Garage", focus: "Marketing", hours: 40, weeks: 5, isFree: true, costLabel: "Free", cert: "IAB & Google Cert", url: "https://skillshop.exceedlms.com/student/catalog", desc: "26-module accredited certification covering SEO, SEM, analytics, e-commerce, and international digital growth." },
+                { id: 19, title: "Inbound Marketing Certification", provider: "HubSpot Academy", focus: "Marketing", hours: 5, weeks: 1, isFree: true, costLabel: "Free", cert: "HubSpot Official Badge", url: "https://academy.hubspot.com/courses/inbound-marketing", desc: "Modern B2B and B2C growth funnel architecture, content strategy, lifecycle nurturing, and conversion optimization." },
+                { id: 20, title: "Digital Marketing & E-Commerce Certificate", provider: "Google / Coursera", focus: "Marketing", hours: 55, weeks: 8, isFree: false, costLabel: "Paid / Aid", cert: "Google Career Cert", url: "https://www.coursera.org/professional-certificates/google-digital-marketing-ecommerce", desc: "End-to-end customer acquisition, Google Ads, email automation, and attribution analytics for entry-level roles." },
+                { id: 21, title: "Viral Marketing & Contagious Content", provider: "Wharton Online / Coursera", focus: "Marketing", hours: 6, weeks: 4, isFree: false, costLabel: "Paid / Aid", cert: "Wharton Certificate", url: "https://www.coursera.org/learn/wharton-contagious-viral-marketing", desc: "Prof. Jonah Berger's STEPPS framework explaining why certain products, ideas, and campaigns spread organically." },
+                { id: 22, title: "Brand Management: Aligning Business & Brand", provider: "London Business School / Coursera", focus: "Marketing", hours: 17, weeks: 5, isFree: false, costLabel: "Paid / Aid", cert: "LBS Certificate", url: "https://www.coursera.org/learn/brand", desc: "Connect brand equity directly to customer experience, employee behavior, and measurable financial performance." },
+                { id: 23, title: "Google Project Management Certificate", provider: "Google / Coursera", focus: "Operations", hours: 60, weeks: 8, isFree: false, costLabel: "Paid / Aid", cert: "Google Career Cert", url: "https://www.coursera.org/professional-certificates/google-project-management", desc: "Agile, Scrum, Waterfall, stakeholder communication, risk registers, and project charters for operations & PM tracks." },
+                { id: 24, title: "Supply Chain Management Specialization", provider: "Rutgers University / Coursera", focus: "Operations", hours: 38, weeks: 6, isFree: false, costLabel: "Paid / Aid", cert: "Rutgers Certificate", url: "https://www.coursera.org/specializations/supply-chain-management", desc: "Logistics networks, procurement, inventory optimization, and demand forecasting for resilient global supply chains." },
+                { id: 25, title: "Lean Six Sigma White & Yellow Belt", provider: "Council for Six Sigma Certification", focus: "Operations", hours: 8, weeks: 2, isFree: true, costLabel: "Free", cert: "CSSC Official Cert", url: "https://www.sixsigmacouncil.org/", desc: "Process improvement methodology (DMAIC), waste elimination, and operational quality control fundamentals." },
+                { id: 26, title: "Google Data Analytics Professional Certificate", provider: "Google / Coursera", focus: "Data & Tech", hours: 60, weeks: 8, isFree: false, costLabel: "Paid / Aid", cert: "Google Career Cert", url: "https://www.coursera.org/professional-certificates/google-data-analytics", desc: "Data cleaning, SQL querying, Tableau dashboards, and R programming tailored for business and product analysts." },
+                { id: 27, title: "AI For Everyone", provider: "DeepLearning.AI / Coursera", focus: "Data & Tech", hours: 10, weeks: 4, isFree: false, costLabel: "Paid / Audit Free", cert: "DeepLearning.AI Cert", url: "https://www.coursera.org/learn/ai-for-everyone", desc: "Andrew Ng's non-technical guide for business leaders on scoping AI projects, building AI teams, and AI strategy." },
+                { id: 28, title: "SQL for Data Science", provider: "UC Davis / Coursera", focus: "Data & Tech", hours: 15, weeks: 4, isFree: false, costLabel: "Paid / Aid", cert: "UC Davis Certificate", url: "https://www.coursera.org/learn/sql-for-data-science", desc: "Write complex joins, aggregations, subqueries, and analytical queries used daily in consulting and tech interviews." },
+                { id: 29, title: "Excel Skills for Business Specialization", provider: "Macquarie University / Coursera", focus: "Data & Tech", hours: 48, weeks: 6, isFree: false, costLabel: "Paid / Aid", cert: "Macquarie Certificate", url: "https://www.coursera.org/specializations/excel", desc: "Master PivotTables, XLOOKUP, dynamic arrays, macros, and executive dashboards for commercial decision-making." },
+                { id: 30, title: "PwC Power BI in Data Analytics Simulation", provider: "PwC Switzerland / Forage", focus: "Data & Tech", hours: 6, weeks: 1, isFree: true, costLabel: "Free", cert: "PwC Digital Badge", url: "https://www.theforage.com/", desc: "Transform raw KPI datasets into executive-ready Power BI dashboards for call-center and customer retention cases." }
+            ];
+
+            // 3. Interactive Phone Carousel Tracks
+            const phoneSlides = [
+                {
+                    indexLabel: "01 / CONSULTING TRACK",
+                    title: "Consulting & MBB Prep",
+                    focusFilter: "Consulting",
+                    buttonLabel: "Filter All Consulting Courses",
+                    courseIds: [1, 3, 4]
+                },
+                {
+                    indexLabel: "02 / INVESTMENT BANKING",
+                    title: "Finance & Valuation",
+                    focusFilter: "Finance",
+                    buttonLabel: "Filter All Finance Courses",
+                    courseIds: [6, 9, 8]
+                },
+                {
+                    indexLabel: "03 / DATA ANALYTICS & AI",
+                    title: "Data, SQL & AI Strategy",
+                    focusFilter: "Data & Tech",
+                    buttonLabel: "Filter All Data & Tech Courses",
+                    courseIds: [26, 27, 30]
+                }
+            ];
+
+            let courses = [...initialCourses];
+            let currentSlide = 0;
+            let viewMode = "cards";
+            const state = {
+                search: "",
+                cost: "all",
+                focus: "all",
+                maxHours: "all"
+            };
+
+            // Render Interactive Phone Slide
+            function renderPhoneSlide() {
+                const slide = phoneSlides[currentSlide];
+                document.getElementById("phoneTrackIndex").textContent = slide.indexLabel;
+                document.getElementById("phoneTrackTitle").textContent = slide.title;
+                document.getElementById("phoneApplyLabel").textContent = slide.buttonLabel;
+
+                const listEl = document.getElementById("phoneCourseList");
+                listEl.innerHTML = slide.courseIds.map(id => {
+                    const c = courses.find(item => item.id === id) || courses[0];
+                    const meta = categoryMeta[c.focus] || categoryMeta["Consulting"];
+                    return `
+                        <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-2xl bg-canvas hover:bg-royal/5 border border-slate-100 transition-all group">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-xs" style="background: ${meta.iconBg};">
+                                ${meta.svg}
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="font-display font-bold text-xs text-ink truncate group-hover:text-royal transition-colors">${c.title}</div>
+                                <div class="flex items-center gap-1.5 text-[11px] text-slatecopy mt-0.5">
+                                    <span>${c.focus}</span>
+                                    <span>&bull;</span>
+                                    <span>${c.hours}h</span>
+                                </div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold shrink-0 ${c.isFree ? 'bg-emerald-100 text-emerald-700' : 'bg-royal/10 text-royal'}">
+                                ${c.isFree ? 'Free' : 'Aid'}
+                            </span>
+                        </a>
+                    `;
+                }).join("");
+
+                document.querySelectorAll(".phone-dot").forEach((dot, idx) => {
+                    if (idx === currentSlide) {
+                        dot.className = "phone-dot w-2.5 h-2.5 rounded-full bg-aqua scale-125 transition-all cursor-pointer";
+                    } else {
+                        dot.className = "phone-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all cursor-pointer";
+                    }
+                });
+            }
+
+            // Render Main Directory (Option B Cards + Compact List)
+            function renderDirectory() {
+                const q = state.search.trim().toLowerCase();
+                const filtered = courses.filter(c => {
+                    const matchesSearch = !q ||
+                        c.title.toLowerCase().includes(q) ||
+                        c.provider.toLowerCase().includes(q) ||
+                        c.focus.toLowerCase().includes(q) ||
+                        c.desc.toLowerCase().includes(q);
+                    const matchesCost = state.cost === "all" ||
+                        (state.cost === "free" && c.isFree) ||
+                        (state.cost === "paid" && !c.isFree);
+                    const matchesFocus = state.focus === "all" || c.focus === state.focus;
+                    const matchesHours = state.maxHours === "all" || c.hours <= Number(state.maxHours);
+                    return matchesSearch && matchesCost && matchesFocus && matchesHours;
+                });
+
+                document.getElementById("heroCourseCountBadge").textContent = `${courses.length} Verified Business Credentials`;
+                document.getElementById("resultsCount").innerHTML = `Showing <strong class="font-display font-bold text-ink">${filtered.length}</strong> of ${courses.length} certified courses`;
+                document.getElementById("clearSearchBtn").classList.toggle("hidden", q === "");
+
+                const hasActiveFilter = q !== "" || state.cost !== "all" || state.focus !== "all" || state.maxHours !== "all";
+                document.getElementById("resetFiltersBtn").classList.toggle("hidden", !hasActiveFilter);
+
+                const gridEl = document.getElementById("coursesGrid");
+                const tableWrapEl = document.getElementById("coursesTableWrap");
+                const emptyEl = document.getElementById("emptyState");
+
+                if (filtered.length === 0) {
+                    gridEl.classList.add("hidden");
+                    tableWrapEl.classList.add("hidden");
+                    emptyEl.classList.remove("hidden");
+                    return;
+                }
+
+                emptyEl.classList.add("hidden");
+
+                if (viewMode === "cards") {
+                    tableWrapEl.classList.add("hidden");
+                    gridEl.classList.remove("hidden");
+                    gridEl.innerHTML = filtered.map(c => {
+                        const meta = categoryMeta[c.focus] || categoryMeta["Consulting"];
+                        return `
+                            <article class="course-card-wrap" style="--accent-color: ${meta.accent};">
+                                <div class="course-card-hatch"></div>
+                                <div class="course-card-box">
+                                    <div>
+                                        <!-- Top Row: Squircle Category Icon + Tuition Badge & '+' Accent -->
+                                        <div class="flex items-start justify-between gap-3 mb-4">
+                                            <div class="squircle-badge shadow-sm" style="background: ${meta.iconBg};">
+                                                ${meta.svg}
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <span class="px-2.5 py-1 rounded-full text-[11px] font-display font-bold ${c.isFree ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-slate-100 text-slatecopy'}">
+                                                    ${c.costLabel}
+                                                </span>
+                                                <span class="font-display font-extrabold text-lg leading-none select-none" style="color: ${meta.accent};">+</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Focus & Provider Caption -->
+                                        <div class="text-xs font-display font-bold tracking-wide mb-1" style="color: ${meta.accent};">
+                                            ${c.focus} &bull; <span class="text-slatecopy font-medium">${c.provider}</span>
+                                        </div>
+
+                                        <!-- Program Title -->
+                                        <h3 class="font-display font-extrabold text-[1.08rem] text-ink leading-snug mb-2">
+                                            ${c.title}
+                                        </h3>
+
+                                        <!-- Short Description -->
+                                        <p class="text-xs sm:text-[13px] text-slatecopy leading-relaxed line-clamp-3">
+                                            ${c.desc}
+                                        </p>
+                                    </div>
+
+                                    <!-- Bottom Metadata & Direct Link -->
+                                    <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                                        <div class="flex items-center gap-2 text-slatecopy font-medium">
+                                            <span class="inline-flex items-center gap-1">
+                                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                                ${c.hours}h &bull; ${c.weeks}w
+                                            </span>
+                                            <span class="text-slate-300">|</span>
+                                            <span class="inline-flex items-center gap-1 text-ink font-semibold">
+                                                <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                                                Cert
+                                            </span>
+                                        </div>
+
+                                        <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="font-display font-extrabold inline-flex items-center gap-1 hover:translate-x-0.5 transition-transform" style="color: ${meta.accent};">
+                                            <span>View Course</span>
+                                            <span>&rarr;</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        `;
+                    }).join("");
+                } else {
+                    gridEl.classList.add("hidden");
+                    tableWrapEl.classList.remove("hidden");
+                    document.getElementById("coursesTableBody").innerHTML = filtered.map(c => {
+                        const meta = categoryMeta[c.focus] || categoryMeta["Consulting"];
+                        return `
+                            <tr class="hover:bg-slate-50/90 transition-colors">
+                                <td class="py-3.5 px-5">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: ${meta.iconBg};">
+                                            ${meta.svg}
+                                        </div>
+                                        <div>
+                                            <div class="font-display font-bold text-ink text-sm">${c.title}</div>
+                                            <div class="text-xs text-slatecopy">${c.provider} &bull; ${c.cert}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-3.5 px-4">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-display font-bold" style="background: ${meta.softBg}; color: ${meta.accent};">
+                                        ${c.focus}
+                                    </span>
+                                </td>
+                                <td class="py-3.5 px-4 text-xs font-medium text-ink whitespace-nowrap">${c.hours} hrs (${c.weeks} wks)</td>
+                                <td class="py-3.5 px-4">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-display font-bold ${c.isFree ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slatecopy'}">
+                                        ${c.costLabel}
+                                    </span>
+                                </td>
+                                <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                                    <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-xs text-royal hover:underline">
+                                        Open &rarr;
+                                    </a>
+                                </td>
+                            </tr>
+                        `;
+                    }).join("");
+                }
+            }
+
+            // Sync UI Filter Controls with State
+            function syncFilterControls() {
+                document.getElementById("searchInput").value = state.search;
+                document.getElementById("clearSearchBtn").classList.toggle("hidden", state.search.trim() === "");
+
+                document.querySelectorAll(".cost-btn").forEach(btn => {
+                    const active = btn.dataset.cost === state.cost;
+                    btn.className = active
+                        ? "cost-btn flex-1 py-1.5 text-xs font-display font-bold rounded-lg bg-white text-ink shadow-2xs transition-all cursor-pointer"
+                        : "cost-btn flex-1 py-1.5 text-xs font-display font-semibold rounded-lg text-slatecopy hover:text-ink transition-all cursor-pointer";
+                });
+
+                const focusDot = document.getElementById("focusDotIndicator");
+                const focusLabel = document.getElementById("focusDropdownLabel");
+                focusLabel.textContent = state.focus === "all" ? "Track: All" : `Track: ${state.focus}`;
+                const activeMeta = categoryMeta[state.focus];
+                focusDot.style.backgroundColor = activeMeta ? activeMeta.accent : "#4B1EE8";
+
+                document.querySelectorAll(".focus-opt").forEach(opt => {
+                    const active = opt.dataset.focus === state.focus;
+                    opt.className = active
+                        ? "focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-bold text-royal bg-royal/5 flex items-center gap-2.5 cursor-pointer"
+                        : "focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer";
+                });
+
+                const durLabel = document.getElementById("durDropdownLabel");
+                durLabel.textContent = state.maxHours === "all" ? "Time: Any" : `Time: ≤ ${state.maxHours}h`;
+
+                document.querySelectorAll(".dur-opt").forEach(opt => {
+                    const active = opt.dataset.duration === state.maxHours;
+                    opt.className = active
+                        ? "dur-opt w-full px-3.5 py-2 text-left text-xs font-display font-bold text-royal bg-royal/5 cursor-pointer"
+                        : "dur-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 cursor-pointer";
+                });
+            }
+
+            function resetAllFilters() {
+                state.search = "";
+                state.cost = "all";
+                state.focus = "all";
+                state.maxHours = "all";
+                syncFilterControls();
+                renderDirectory();
+            }
+
+            // Custom Popover Dropdowns
+            const focusMenu = document.getElementById("focusDropdownMenu");
+            const durMenu = document.getElementById("durDropdownMenu");
+
+            document.getElementById("focusDropdownBtn").addEventListener("click", e => {
+                e.stopPropagation();
+                durMenu.classList.add("hidden");
+                focusMenu.classList.toggle("hidden");
+            });
+
+            document.getElementById("durDropdownBtn").addEventListener("click", e => {
+                e.stopPropagation();
+                focusMenu.classList.add("hidden");
+                durMenu.classList.toggle("hidden");
+            });
+
+            document.addEventListener("click", () => {
+                focusMenu.classList.add("hidden");
+                durMenu.classList.add("hidden");
+            });
+
+            // Phone Carousel Event Listeners
+            document.getElementById("phonePrevBtn").addEventListener("click", () => {
+                currentSlide = (currentSlide - 1 + phoneSlides.length) % phoneSlides.length;
+                renderPhoneSlide();
+            });
+
+            document.getElementById("phoneNextBtn").addEventListener("click", () => {
+                currentSlide = (currentSlide + 1) % phoneSlides.length;
+                renderPhoneSlide();
+            });
+
+            document.querySelectorAll(".phone-dot").forEach(dot => {
+                dot.addEventListener("click", () => {
+                    currentSlide = Number(dot.dataset.slide);
+                    renderPhoneSlide();
+                });
+            });
+
+            document.getElementById("phoneApplyTrackBtn").addEventListener("click", () => {
+                state.focus = phoneSlides[currentSlide].focusFilter;
+                syncFilterControls();
+                renderDirectory();
+                document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+            });
+
+            document.getElementById("phoneHomeResetBtn").addEventListener("click", () => {
+                resetAllFilters();
+                document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+            });
+
+            // Hero & Navbar Quick Shortcuts
+            function triggerFreeFilter() {
+                state.cost = "free";
+                syncFilterControls();
+                renderDirectory();
+                document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+            }
+
+            document.getElementById("heroQuickFreeBtn").addEventListener("click", triggerFreeFilter);
+            document.getElementById("navFreeBtn").addEventListener("click", triggerFreeFilter);
+            document.getElementById("navConsultingBtn").addEventListener("click", () => {
+                state.focus = "Consulting";
+                syncFilterControls();
+                renderDirectory();
+                document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+            });
+
+            // Directory Filter Inputs
+            document.getElementById("searchInput").addEventListener("input", e => {
+                state.search = e.target.value;
+                renderDirectory();
+            });
+
+            document.getElementById("clearSearchBtn").addEventListener("click", () => {
+                state.search = "";
+                syncFilterControls();
+                renderDirectory();
+            });
+
+            document.querySelectorAll(".cost-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.cost = btn.dataset.cost;
+                    syncFilterControls();
+                    renderDirectory();
+                });
+            });
+
+            document.querySelectorAll(".focus-opt").forEach(opt => {
+                opt.addEventListener("click", () => {
+                    state.focus = opt.dataset.focus;
+                    focusMenu.classList.add("hidden");
+                    syncFilterControls();
+                    renderDirectory();
+                });
+            });
+
+            document.querySelectorAll(".dur-opt").forEach(opt => {
+                opt.addEventListener("click", () => {
+                    state.maxHours = opt.dataset.duration;
+                    durMenu.classList.add("hidden");
+                    syncFilterControls();
+                    renderDirectory();
+                });
+            });
+
+            document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+            document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
+
+            // Grid vs List Toggle
+            const viewCardsBtn = document.getElementById("viewCardsBtn");
+            const viewListBtn = document.getElementById("viewListBtn");
+
+            viewCardsBtn.addEventListener("click", () => {
+                viewMode = "cards";
+                viewCardsBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-bold bg-white text-ink shadow-2xs transition-all cursor-pointer";
+                viewListBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-semibold text-slatecopy hover:text-ink transition-all cursor-pointer";
+                renderDirectory();
+            });
+
+            viewListBtn.addEventListener("click", () => {
+                viewMode = "list";
+                viewListBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-bold bg-white text-ink shadow-2xs transition-all cursor-pointer";
+                viewCardsBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-semibold text-slatecopy hover:text-ink transition-all cursor-pointer";
+                renderDirectory();
+            });
+
+            // Add Course Modal Logic
+            const modal = document.getElementById("addCourseModal");
+            document.getElementById("openAddModalBtn").addEventListener("click", () => modal.classList.remove("hidden"));
+            document.getElementById("closeAddModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
+            document.getElementById("cancelAddModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
+            modal.addEventListener("click", e => {
+                if (e.target === modal) modal.classList.add("hidden");
+            });
+
+            document.getElementById("addCourseForm").addEventListener("submit", e => {
+                e.preventDefault();
+                const isFree = document.getElementById("newCost").value === "free";
+                const newEntry = {
+                    id: courses.length + 1,
+                    title: document.getElementById("newTitle").value.trim(),
+                    provider: document.getElementById("newProvider").value.trim(),
+                    focus: document.getElementById("newFocus").value,
+                    hours: Number(document.getElementById("newHours").value),
+                    weeks: Number(document.getElementById("newWeeks").value),
+                    isFree: isFree,
+                    costLabel: isFree ? "Free" : "Paid / Aid",
+                    cert: "Verified Certificate",
+                    url: document.getElementById("newUrl").value.trim(),
+                    desc: document.getElementById("newDesc").value.trim()
+                };
+                courses.unshift(newEntry);
+                e.target.reset();
+                modal.classList.add("hidden");
+                resetAllFilters();
+                document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
+            });
+
+            // Initial Render
+            renderPhoneSlide();
+            renderDirectory();
+        })();
+    </script>
+</body>
+</html>
